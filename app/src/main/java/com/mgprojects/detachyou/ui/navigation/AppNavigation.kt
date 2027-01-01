@@ -18,7 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -37,10 +37,11 @@ fun AppNavigation(viewModel: DetachViewModel = viewModel()) {
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     val stateHolder = rememberSaveableStateHolder()
     val snackbar = remember { SnackbarHostState() }
-    val context = LocalContext.current
 
+    // proandroiddev.com/jetpack-compose-why-you-shouldnt-use-localcontext-for-strings-4d4c372b14ab
+    val resources = LocalResources.current
     LaunchedEffect(viewModel) {
-        viewModel.messages.collect { snackbar.showSnackbar(context.getString(it)) }
+        viewModel.messages.collect { snackbar.showSnackbar(resources.getString(it)) }
     }
 
     fun back() {
