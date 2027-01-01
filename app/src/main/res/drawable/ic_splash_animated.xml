@@ -1,0 +1,53 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="108dp" android:height="108dp"
+            android:viewportWidth="108" android:viewportHeight="108">
+            <group android:rotation="-45" android:pivotX="54" android:pivotY="54">
+            <group android:name="left" android:translateX="5">
+                <path android:pathData="M45,43 H38 A11,11 0 0 0 38,65 H45"
+                    android:strokeColor="#EADDFF" android:strokeWidth="7"
+                    android:strokeLineCap="round" />
+            </group>
+            <group android:name="right" android:translateX="-5">
+                <path android:pathData="M63,43 H70 A11,11 0 0 1 70,65 H63"
+                    android:strokeColor="#FFB0C8" android:strokeWidth="7"
+                    android:strokeLineCap="round" />
+            </group>
+            <group android:name="sparks" android:pivotX="54" android:pivotY="54"
+                android:scaleY="0.4">
+                <path android:pathData="M54,35 V30 M54,73 V78"
+                    android:strokeColor="#FFB0C8" android:strokeWidth="7"
+                    android:strokeLineCap="round" />
+            </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="left">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX"
+                android:duration="600" android:startOffset="150"
+                android:valueFrom="5" android:valueTo="0"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/overshoot" />
+        </aapt:attr>
+    </target>
+    <target android:name="right">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX"
+                android:duration="600" android:startOffset="150"
+                android:valueFrom="-5" android:valueTo="0"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/overshoot" />
+        </aapt:attr>
+    </target>
+    <target android:name="sparks">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="scaleY"
+                android:duration="600" android:startOffset="150"
+                android:valueFrom="0.4" android:valueTo="1"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/overshoot" />
+        </aapt:attr>
+    </target>
+</animated-vector>
