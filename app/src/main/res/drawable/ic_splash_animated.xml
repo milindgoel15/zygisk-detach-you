@@ -3,51 +3,63 @@
     <aapt:attr name="android:drawable">
         <vector android:width="108dp" android:height="108dp"
             android:viewportWidth="108" android:viewportHeight="108">
-            <group android:rotation="-45" android:pivotX="54" android:pivotY="54">
-            <group android:name="left" android:translateX="5">
-                <path android:pathData="M45,43 H38 A11,11 0 0 0 38,65 H45"
-                    android:strokeColor="#EADDFF" android:strokeWidth="7"
-                    android:strokeLineCap="round" />
-            </group>
-            <group android:name="right" android:translateX="-5">
-                <path android:pathData="M63,43 H70 A11,11 0 0 1 70,65 H63"
-                    android:strokeColor="#FFB0C8" android:strokeWidth="7"
-                    android:strokeLineCap="round" />
-            </group>
-            <group android:name="sparks" android:pivotX="54" android:pivotY="54"
-                android:scaleY="0.4">
-                <path android:pathData="M54,35 V30 M54,73 V78"
-                    android:strokeColor="#FFB0C8" android:strokeWidth="7"
-                    android:strokeLineCap="round" />
-            </group>
+            <path android:fillColor="#1E1B4B"
+                android:pathData="M54,18 A36,36 0 1 1 54,90 A36,36 0 1 1 54,18 Z" />
+            <group android:pivotX="54" android:pivotY="54" android:translateY="0.5"
+                android:scaleX="0.86" android:scaleY="0.86">
+                <group android:name="bag" android:pivotX="54" android:pivotY="54">
+                    <path android:pathData="M45,41 V38 A9,9 0 0 1 63,38 V41"
+                        android:strokeColor="#E0E7FF" android:strokeWidth="5.5"
+                        android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <path android:pathData="M34,41 H74 L78,72 A5,5 0 0 1 73,78 H35 A5,5 0 0 1 30,72 Z"
+                        android:strokeColor="#E0E7FF" android:strokeWidth="5.5"
+                        android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <group android:name="left" android:translateX="5">
+                        <path android:pathData="M49,53 H48 A6.5,6.5 0 0 0 48,66 H49"
+                            android:strokeColor="#5EEAD4" android:strokeWidth="6"
+                            android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    </group>
+                    <group android:name="right" android:translateX="-5">
+                        <path android:pathData="M59,53 H60 A6.5,6.5 0 0 1 60,66 H59"
+                            android:strokeColor="#5EEAD4" android:strokeWidth="6"
+                            android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    </group>
+                </group>
             </group>
         </vector>
     </aapt:attr>
+    <target android:name="bag">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX"
+                    android:startOffset="0" android:duration="300"
+                    android:valueFrom="0.85" android:valueTo="1" android:valueType="floatType"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="scaleY"
+                    android:startOffset="0" android:duration="300"
+                    android:valueFrom="0.85" android:valueTo="1" android:valueType="floatType"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
     <target android:name="left">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX"
-                android:duration="600" android:startOffset="150"
-                android:valueFrom="5" android:valueTo="0"
-                android:valueType="floatType"
-                android:interpolator="@android:interpolator/overshoot" />
+            <set>
+                <objectAnimator android:propertyName="translateX"
+                    android:startOffset="300" android:duration="450"
+                    android:valueFrom="5" android:valueTo="0" android:valueType="floatType"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
         </aapt:attr>
     </target>
     <target android:name="right">
         <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="translateX"
-                android:duration="600" android:startOffset="150"
-                android:valueFrom="-5" android:valueTo="0"
-                android:valueType="floatType"
-                android:interpolator="@android:interpolator/overshoot" />
-        </aapt:attr>
-    </target>
-    <target android:name="sparks">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:propertyName="scaleY"
-                android:duration="600" android:startOffset="150"
-                android:valueFrom="0.4" android:valueTo="1"
-                android:valueType="floatType"
-                android:interpolator="@android:interpolator/overshoot" />
+            <set>
+                <objectAnimator android:propertyName="translateX"
+                    android:startOffset="300" android:duration="450"
+                    android:valueFrom="-5" android:valueTo="0" android:valueType="floatType"
+                    android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
         </aapt:attr>
     </target>
 </animated-vector>

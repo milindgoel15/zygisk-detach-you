@@ -33,7 +33,7 @@ private fun loadIcon(context: Context, app: AppEntry, sizePx: Int): ImageBitmap?
     } else {
         null
     }
-    return (own ?: context.getDrawable(R.mipmap.unistalled_app))
+    return (own ?: context.getDrawable(R.mipmap.uninstalled_app))
         ?.toBitmap(sizePx, sizePx)
         ?.asImageBitmap()
         // Upload to the GPU ahead of the first draw.
