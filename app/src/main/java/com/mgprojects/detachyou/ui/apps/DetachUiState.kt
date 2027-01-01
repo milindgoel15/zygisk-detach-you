@@ -19,6 +19,8 @@ sealed interface DetachUiState {
         val selected: Set<String> = saved,
         val query: String = "",
         val filter: AppFilter = AppFilter.ALL,
+        val playStoreOnly: Boolean = false,
+        val showSystem: Boolean = false,
         val applying: Boolean = false,
         val moduleVersion: String? = null,
     ) : DetachUiState {
@@ -27,6 +29,9 @@ sealed interface DetachUiState {
         // Search and filter always apply together.
         val visibleApps: List<AppEntry> = apps.filter { app ->
             (filter == AppFilter.ALL || app.packageName in selected) &&
+                // Detached apps are never hidden by these two.
+                (app.packageName in saved || app.packageName in selected ||
+                    ((showSystem || !app.isSystem) && (!playStoreOnly || app.fromPlayStore))) &&
                 (app.label.contains(query.trim(), ignoreCase = true) ||
                     app.packageName.contains(query.trim(), ignoreCase = true))
         }

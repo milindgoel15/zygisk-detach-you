@@ -17,6 +17,7 @@ import com.mgprojects.detachyou.R
 import com.mgprojects.detachyou.ui.apps.components.AppList
 import com.mgprojects.detachyou.ui.apps.components.FilterRow
 import com.mgprojects.detachyou.ui.apps.components.SearchField
+import com.mgprojects.detachyou.ui.apps.components.SourceChips
 import com.mgprojects.detachyou.ui.common.PageScaffold
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -48,6 +49,7 @@ fun AppsScreen(
         ) {
             SearchField(state.query, viewModel::onQueryChange)
             FilterRow(state.filter, viewModel::onFilterChange)
+            SourceChips(state, viewModel::onPlayStoreOnlyChange, viewModel::onShowSystemChange)
             AppList(state, viewModel::onToggle, Modifier.weight(1f))
         }
     }

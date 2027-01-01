@@ -73,6 +73,10 @@ class DetachViewModel(application: Application) : AndroidViewModel(application) 
 
     fun onFilterChange(filter: AppFilter) = updateReady { it.copy(filter = filter) }
 
+    fun onPlayStoreOnlyChange(enabled: Boolean) = updateReady { it.copy(playStoreOnly = enabled) }
+
+    fun onShowSystemChange(enabled: Boolean) = updateReady { it.copy(showSystem = enabled) }
+
     fun onToggle(packageName: String, detached: Boolean) = updateReady {
         if (it.applying) return@updateReady it
         it.copy(selected = if (detached) it.selected + packageName else it.selected - packageName)

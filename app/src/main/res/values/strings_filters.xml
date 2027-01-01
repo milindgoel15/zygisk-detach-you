@@ -1,0 +1,4 @@
+<resources>
+    <string name="chip_play_store">Play Store only</string>
+    <string name="chip_system_apps">System apps</string>
+</resources>
