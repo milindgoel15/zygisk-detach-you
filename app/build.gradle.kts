@@ -20,13 +20,16 @@ android {
         applicationId = "com.mgprojects.detachyou"
         minSdk = 24
         targetSdk = 37
-        versionCode = 2
-        versionName = "2.0.1"
+        versionCode = 3
+        versionName = "2.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
         }
+
+        val vName = versionName ?: "0.0"
+        base.archivesName.set("ZygiskDetachYou-v$vName")
     }
 
     signingConfigs {
@@ -49,6 +52,10 @@ android {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )
+        }
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
         }
     }
 
