@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Container (expressive tonal) — swap to #FEF7FF for neutral surface -->
+    <color name="splash_background">#EADDFF</color>
+    <color name="splash_icon_tint">#21005D</color>
+</resources>
