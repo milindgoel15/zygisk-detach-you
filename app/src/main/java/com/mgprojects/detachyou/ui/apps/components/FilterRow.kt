@@ -20,7 +20,12 @@ import com.mgprojects.detachyou.ui.theme.Spacing
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun FilterRow(selected: AppFilter, onSelect: (AppFilter) -> Unit) {
+fun FilterRow(
+    selected: AppFilter,
+    allCount: Int,
+    detachedCount: Int,
+    onSelect: (AppFilter) -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -40,14 +45,11 @@ fun FilterRow(selected: AppFilter, onSelect: (AppFilter) -> Unit) {
                     ButtonGroupDefaults.connectedTrailingButtonShapes()
                 },
             ) {
-                Text(
-                    stringResource(
-                        when (filter) {
-                            AppFilter.ALL -> R.string.filter_all
-                            AppFilter.DETACHED -> R.string.filter_detached
-                        }
-                    )
-                )
+                val (label, count) = when (filter) {
+                    AppFilter.ALL -> R.string.filter_all to allCount
+                    AppFilter.DETACHED -> R.string.filter_detached to detachedCount
+                }
+                Text(stringResource(R.string.filter_with_count, stringResource(label), count))
             }
         }
     }

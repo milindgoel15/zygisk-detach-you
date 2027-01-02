@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
 
 /** Color coding: each tone has one meaning across the app. */
 enum class Tone { PRIMARY, SECONDARY, TERTIARY, ERROR }
@@ -41,11 +42,16 @@ val Tone.onContainer: Color
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun IconBadge(icon: ImageVector, tone: Tone, size: Dp = 40.dp) {
+fun IconBadge(
+    icon: ImageVector,
+    tone: Tone,
+    size: Dp = 40.dp,
+    polygon: RoundedPolygon = MaterialShapes.Cookie9Sided,
+) {
     Box(
         modifier = Modifier
             .size(size)
-            .background(tone.container, MaterialShapes.Cookie9Sided.toShape()),
+            .background(tone.container, polygon.toShape()),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

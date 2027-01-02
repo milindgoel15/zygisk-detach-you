@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Warning
@@ -24,11 +23,15 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -111,16 +114,32 @@ private fun NoRootContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(Spacing.Page),
     ) {
-        Card(
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.extraLarge,
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.errorContainer,
-            ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {
-            HeroBody(
-                title = stringResource(R.string.root_title),
-                message = stringResource(R.string.root_explanation),
+            HeroShape(
+                polygon = MaterialShapes.SoftBurst,
+                color = MaterialTheme.colorScheme.errorContainer,
+                size = 184.dp,
+            ) {
+                Icon(
+                    Icons.Filled.Lock,
+                    contentDescription = null,
+                    modifier = Modifier.size(64.dp),
+                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                )
+            }
+            Text(
+                stringResource(R.string.root_title),
+                style = MaterialTheme.typography.headlineMediumEmphasized,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                stringResource(R.string.root_explanation),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
             )
         }
 
@@ -149,7 +168,7 @@ private fun NoRootContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
 
         Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
             manager.steps.forEachIndexed { index, step ->
-                StepCard(number = index + 1, text = step)
+                StepCard(number = index + 1, count = manager.steps.size, text = step)
             }
         }
 
@@ -157,7 +176,7 @@ private fun NoRootContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
             Button(
                 onClick = { runCatching { context.startActivity(intent) } },
                 shapes = ButtonDefaults.shapes(),
-                modifier = actionModifier(),
+                modifier = Modifier.actionSize(),
             ) {
                 Text(stringResource(R.string.open_manager, manager.label))
             }
@@ -165,7 +184,7 @@ private fun NoRootContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
         FilledTonalButton(
             onClick = onRetry,
             shapes = ButtonDefaults.shapes(),
-            modifier = actionModifier(),
+            modifier = Modifier.actionSize(),
         ) {
             Text(stringResource(R.string.check_again))
         }
@@ -178,39 +197,33 @@ private fun NoRootContent(onRetry: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun StepCard(number: Int, @StringRes text: Int) {
-    // One color per step.
-    val tone = when (number) {
-        1 -> Tone.PRIMARY
-        2 -> Tone.SECONDARY
-        else -> Tone.TERTIARY
+private fun StepCard(number: Int, count: Int, @StringRes text: Int) {
+    // One color and shape per step.
+    val (tone, polygon) = when (number) {
+        1 -> Tone.PRIMARY to MaterialShapes.Cookie4Sided
+        2 -> Tone.SECONDARY to MaterialShapes.Pentagon
+        else -> Tone.TERTIARY to MaterialShapes.Clover8Leaf
     }
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceBright,
-        ),
-    ) {
-        Row(
-            modifier = Modifier.padding(Spacing.Card),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.Page),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+    SegmentedListItem(
+        shapes = ListItemDefaults.segmentedShapes(index = number - 1, count = count),
+        leadingContent = {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .background(tone.container, CircleShape),
+                    .size(48.dp)
+                    .background(tone.container, polygon.toShape()),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     number.toString(),
                     color = tone.onContainer,
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.titleMediumEmphasized,
                 )
             }
-            Text(stringResource(text), modifier = Modifier.weight(1f))
-        }
+        },
+    ) {
+        Text(stringResource(text))
     }
 }
 
@@ -234,18 +247,18 @@ private fun GenericError(
         ) {
             HeroBody(title = stringResource(message), icon = Icons.Filled.Warning)
         }
-        Button(onClick = onRetry, shapes = ButtonDefaults.shapes(), modifier = actionModifier()) {
+        Button(onClick = onRetry, shapes = ButtonDefaults.shapes(), modifier = Modifier.actionSize()) {
             Text(stringResource(R.string.retry))
         }
         if (canReset) {
-            TextButton(onClick = onReset, shapes = ButtonDefaults.shapes(), modifier = actionModifier()) {
+            TextButton(onClick = onReset, shapes = ButtonDefaults.shapes(), modifier = Modifier.actionSize()) {
                 Text(stringResource(R.string.reset_list))
             }
         }
     }
 }
 
-private fun actionModifier() = Modifier
+private fun Modifier.actionSize() = this
     .fillMaxWidth()
     .heightIn(min = 56.dp)
 

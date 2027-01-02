@@ -1,0 +1,10 @@
+<resources>
+    <string name="module_active_version">Module %s active</string>
+    <string name="stat_user_apps">User apps</string>
+    <string name="stat_pending">Pending changes</string>
+    <string name="filter_with_count">%1$s · %2$d</string>
+    <plurals name="showing_apps">
+        <item quantity="one">Showing %d app</item>
+        <item quantity="other">Showing %d apps</item>
+    </plurals>
+</resources>

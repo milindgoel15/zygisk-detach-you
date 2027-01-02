@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="section_developer">Developer</string>
+    <string name="section_project">Project</string>
+    <string name="section_support">Support</string>
+    <string name="developer_summary">Visit my website</string>
+    <string name="source_title">GitHub repository</string>
+    <string name="source_summary">Source code and bug reports</string>
+    <string name="donate_paypal">Donate with PayPal</string>
+    <string name="donate_coffee">Buy me a coffee</string>
+</resources>

@@ -1,4 +1,11 @@
 <resources>
     <string name="chip_play_store">Play Store only</string>
     <string name="chip_system_apps">System apps</string>
+    <string name="filter_menu">Filter apps</string>
+    <string name="section_detached">Detached</string>
+    <string name="section_apps">Apps</string>
+    <plurals name="detached_summary">
+        <item quantity="one">%d app detached</item>
+        <item quantity="other">%d apps detached</item>
+    </plurals>
 </resources>
